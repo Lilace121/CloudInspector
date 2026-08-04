@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+logs/
+backend/logs/
+
+# Virtual env
+venv/
+.env
+
+# Kubernetes secrets
+k8s/secret.yaml
+monitoring/webhook-secret.yaml
+
+# Alertmanager private config
+monitoring/alertmanager-values.yaml
+
+# Reports
+reports/
+
+# Local database
+*.db
+*.sqlite
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
