@@ -204,3 +204,20 @@ CloudInspector
 - 增加 Web 管理页面
 - 接入 CI/CD 自动发布
 - 支持多 Kubernetes 集群管理
+---
+
+## 项目运行效果
+
+### Grafana 监控面板
+
+> 展示 CloudInspector 主机、Docker、Kubernetes 健康指标。
+
+
+### 企业微信告警通知
+
+> Alertmanager 触发告警后，通过 Webhook 服务推送企业微信。
+
+
+### Kubernetes 部署状态
+
+> CloudInspector 服务运行于 Kubernetes 集群中。
