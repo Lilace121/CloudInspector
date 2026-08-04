@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cloudinspector-webhook
+  namespace: monitoring
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: cloudinspector-webhook
+
+  template:
+    metadata:
+      labels:
+        app: cloudinspector-webhook
+
+    spec:
+      containers:
+      - name: webhook
+
+        image: cloudinspector-webhook:v1
+
+        imagePullPolicy: Never
+
+        ports:
+        - containerPort: 5678
+
+
+---
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: cloudinspector-webhook
+  namespace: monitoring
+
+spec:
+
+  selector:
+    app: cloudinspector-webhook
+
+  ports:
+  - port: 8080
+    targetPort: 5678

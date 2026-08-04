@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cloudinspector
+  namespace: cloudinspector
+
+spec:
+
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: cloudinspector
+
+
+  template:
+
+    metadata:
+      labels:
+        app: cloudinspector
+
+
+    spec:
+      serviceAccountName: cloudinspector
+
+      containers:
+
+      - name: cloudinspector
+
+        image: cloudinspector-backend:v14
+
+        imagePullPolicy: Never
+
+
+        ports:
+
+        - containerPort: 8000
+
+
+
+        env:
+
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+
+
+        envFrom:
+
+        - secretRef:
+            name: cloudinspector-secret
+
+
+
+        volumeMounts:
+
+        - name: docker-sock
+          mountPath: /var/run/docker.sock
+
+
+        - name: config
+          mountPath: /config
+
+
+
+        resources:
+
+          requests:
+            cpu: 200m
+            memory: 256Mi
+
+          limits:
+            cpu: 500m
+            memory: 512Mi
+
+
+
+      volumes:
+
+
+      - name: docker-sock
+
+        hostPath:
+
+          path: /var/run/docker.sock
+
+
+
+      - name: config
+
+        configMap:
+
+          name: cloudinspector-config

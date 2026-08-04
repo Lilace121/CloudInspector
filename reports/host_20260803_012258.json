@@ -1,0 +1,9 @@
+{
+    "hostname": "hzblcxy",
+    "time": "2026-08-03 01:22:58",
+    "cpu_usage": 71.8,
+    "memory_usage": 40,
+    "disk_usage": 68,
+    "load_average": 4.62,
+    "status": "warning"
+}

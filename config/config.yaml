@@ -1,0 +1,45 @@
+system:
+
+  hostname: hzblcxy
+
+
+database:
+
+  host: 192.168.88.128
+  port: 3306
+  username: cloudinspector
+  password: Cloud@123456
+  database: cloudinspector
+
+
+inspection:
+
+  interval: 60
+
+
+threshold:
+
+  cpu_warning: 80
+  memory_warning: 80
+  disk_warning: 80
+
+
+alert:
+
+  enabled: true
+  level: Warning
+
+
+email:
+
+  enabled: true
+
+  smtp_server: smtp.qq.com
+
+  smtp_port: 587
+
+  username: 178849148@qq.com
+
+  password: soflbtzmusnabhjc
+
+  receiver: 178849148@qq.com

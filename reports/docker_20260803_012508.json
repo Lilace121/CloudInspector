@@ -1,0 +1,9 @@
+{
+    "time": "2026-08-03 01:25:08",
+    "docker_service": "running",
+    "total_container": 67,
+    "running_container": 31,
+    "stopped_container": 36,
+    "abnormal_container": 36,
+    "status": "critical"
+}

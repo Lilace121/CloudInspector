@@ -1,0 +1,51 @@
+groups:
+  - name: cloudinspector-alert
+
+    rules:
+
+      - alert: CloudInspectorHighCPU
+
+        expr: cloudinspector_cpu_usage > 80
+
+        for: 2m
+
+        labels:
+          severity: warning
+
+        annotations:
+
+          summary: "CloudInspector CPU usage high"
+
+          description: "Host CPU usage is above 80% for 2 minutes"
+
+
+      - alert: CloudInspectorFailedPods
+
+        expr: cloudinspector_k8s_failed > 0
+
+        for: 1m
+
+        labels:
+          severity: critical
+
+        annotations:
+
+          summary: "Kubernetes failed pods detected"
+
+          description: "CloudInspector detected failed Kubernetes pods"
+
+
+      - alert: CloudInspectorDockerError
+
+        expr: cloudinspector_docker_error > 0
+
+        for: 1m
+
+        labels:
+          severity: warning
+
+        annotations:
+
+          summary: "Docker container error detected"
+
+          description: "Docker has error containers"

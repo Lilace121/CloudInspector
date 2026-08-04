@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: cloudinspector-monitor
+  namespace: cloudinspector
+  labels:
+    release: prometheus
+spec:
+
+  selector:
+    matchLabels:
+      app: cloudinspector
+
+  namespaceSelector:
+    matchNames:
+      - cloudinspector
+
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

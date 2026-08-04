@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudinspector-config
+  namespace: cloudinspector
+
+data:
+  config.yaml: |
+    threshold:
+      cpu_warning: 80
+      memory_warning: 80
+      disk_warning: 80
+
+    database:
+      host: 192.168.88.128
+      port: 3306
+      username: cloudinspector
+      password: Cloud@123456
+      database: cloudinspector

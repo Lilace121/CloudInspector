@@ -1,0 +1,26 @@
+global:
+  resolve_timeout: 5m
+
+
+route:
+  group_by:
+    - namespace
+    - alertname
+
+  group_wait: 30s
+
+  group_interval: 5m
+
+  repeat_interval: 1h
+
+  receiver: cloudinspector-webhook
+
+
+
+receivers:
+
+- name: cloudinspector-webhook
+
+  webhook_configs:
+
+  - url: http://cloudinspector-webhook.monitoring.svc.cluster.local:8080/alert

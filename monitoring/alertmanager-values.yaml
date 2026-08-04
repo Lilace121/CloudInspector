@@ -1,0 +1,5 @@
+alertmanager:
+  enabled: true
+
+  alertmanagerSpec:
+    configSecret: alertmanager-config

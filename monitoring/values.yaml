@@ -1,0 +1,26 @@
+grafana:
+  enabled: true
+
+  service:
+    type: NodePort
+    nodePort: 31659
+
+  persistence:
+    enabled: true
+    type: pvc
+    accessModes:
+      - ReadWriteOnce
+    size: 5Gi
+
+  adminUser: admin
+
+
+prometheus:
+  enabled: true
+
+
+alertmanager:
+  enabled: true
+
+  alertmanagerSpec:
+    configSecret: alertmanager-config

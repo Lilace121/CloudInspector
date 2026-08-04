@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: cloudinspector-webhook
+  namespace: monitoring
+
+
+spec:
+
+  replicas: 1
+
+
+  selector:
+    matchLabels:
+      app: cloudinspector-webhook
+
+
+  template:
+
+    metadata:
+      labels:
+        app: cloudinspector-webhook
+
+
+    spec:
+
+      containers:
+
+      - name: webhook
+
+        image: cloudinspector-webhook:v2
+
+        imagePullPolicy: Never
+
+
+        ports:
+
+        - containerPort: 5678
+
+
+        env:
+
+        - name: WECHAT_WEBHOOK
+
+          valueFrom:
+
+            secretKeyRef:
+
+              name: cloudinspector-webhook-secret
+
+              key: WECHAT_WEBHOOK

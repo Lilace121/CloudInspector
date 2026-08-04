@@ -1,0 +1,19 @@
+{
+    "time":"2026-08-03 16:53:04",
+
+    "node_total":1,
+
+    "node_ready":1,
+
+    "pod_total":13,
+
+    "pod_running":13,
+
+    "pod_failed":0,
+
+    "deployment_total":8,
+
+    "deployment_available":8,
+
+    "status":"healthy"
+}

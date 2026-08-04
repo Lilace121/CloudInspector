@@ -1,0 +1,32 @@
+{
+    "time":"2026-08-03 16:52:59",
+
+    "docker_service":"running",
+
+    "total_container":3,
+
+    "running_container":0,
+
+    "abnormal_count":3,
+
+    "status":"critical",
+
+    "containers":[
+
+        {
+            "name":"cloudops-demo",
+            "status":"exited",
+            "restart_count":0
+        },
+        {
+            "name":"demo-nginx",
+            "status":"exited",
+            "restart_count":0
+        },
+        {
+            "name":"vigilant_kare",
+            "status":"created",
+            "restart_count":0
+        }
+    ]
+}
