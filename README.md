@@ -7,8 +7,10 @@ CloudInspector 是一个基于 Kubernetes 构建的云原生运维巡检与监�
 通过采集 Linux 主机、Docker 容器以及 Kubernetes 集群状态信息，结合 Prometheus + Grafana 实现可视化监控，并通过 Alertmanager + 企业微信机器人实现异常告警通知。
 
 ---
-
 ## 项目架构
+详细架构说明：
+
+[查看 CloudInspector Architecture](docs/architecture.md)
              +----------------+
              |   Kubernetes   |
              |    Cluster     |
